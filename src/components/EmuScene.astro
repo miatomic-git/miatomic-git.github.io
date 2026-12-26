@@ -1,0 +1,90 @@
+---
+// The storm from chapter one of Emu Misery: Emu rescues the cat while someone watches from the oak tree.
+// The action sits on the right, leaving dark sky on the left for the title. The sky and lawn
+// run far to the left so that very wide screens never crop the top of the picture.
+const rain = Array.from({ length: 104 }, (_, i) => {
+  const x = Math.round(((i * 0.618034) % 1) * 3240) - 1800;
+  const y = Math.round(((i * i * 0.3719 + i * 0.137) % 1) * 340);
+  return `M${x} ${y}l-9 30`;
+}).join('');
+---
+<svg class="emu-scene" viewBox="-1800 0 3200 420" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A girl in orange sneakers holds a black cat with bright blue eyes as lightning strikes behind an oak tree, where a figure in a long coat and fedora is standing">
+  <defs>
+    <linearGradient id="storm" x2="0" y2="1"><stop stop-color="#0d2233" /><stop offset=".6" stop-color="#1a4a63" /><stop offset="1" stop-color="#2b7487" /></linearGradient>
+    <radialGradient id="flash"><stop stop-color="#e9f8fc" /><stop offset=".45" stop-color="#8fcfe2" stop-opacity=".75" /><stop offset="1" stop-color="#5ba3d0" stop-opacity="0" /></radialGradient>
+  </defs>
+  <path fill="url(#storm)" d="M-1800 0h3200v420h-3200z" />
+  <!-- neighbors' houses -->
+  <g fill="#143a4f">
+    <path d="M40 420V232l66-74 66 74v188zM150 420V262h112v158zM250 420V214l58-66 58 66v206zM350 420V270h92v150zM430 420V240l52-58 52 58v180z" />
+    <path d="M196 262v-44h20v44zM386 270v-40h18v40z" />
+  </g>
+  <g fill="#1f5870"><path d="M92 262h28v44H92zM294 246h28v44h-28zM470 270h24v40h-24z" /></g>
+  <path fill="#143a4f" d="M104 262h4v44h-4zM306 246h4v44h-4zM480 270h4v40h-4z" />
+  <!-- lightning -->
+  <ellipse cx="892" cy="250" rx="230" ry="230" fill="url(#flash)" />
+  <path fill="#fff" d="M926-10 846 138h44l-48 108h42l-38 124 104-160h-44l62-96h-46L978-10z" />
+  <path fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" d="m960 92 46 34-10 30 36 26M868 176l-44 26 6 26-34 20" />
+  <!-- clouds -->
+  <path fill="#0b1c2b" d="M560-20h860v66c-40 26-88 18-112-4-30 34-98 36-128 4-34 30-92 28-118 0-34 34-96 30-122 2-30 28-84 24-106-4-36 26-92 20-112-8-44 24-110 20-162-56z" />
+  <g fill="#12303f"><ellipse cx="-160" cy="-6" rx="190" ry="42" /><ellipse cx="-480" cy="-10" rx="210" ry="50" /><ellipse cx="-830" cy="-8" rx="230" ry="44" /><ellipse cx="-1200" cy="-10" rx="230" ry="52" /><ellipse cx="-1580" cy="-8" rx="240" ry="44" /></g>
+  <path fill="#12303f" d="M-20-20h700c-16 40-66 54-104 34-26 30-86 32-112 4-34 28-92 24-116-6-38 28-100 22-122-6-46 26-110 18-134-8-40 18-84 10-112-18z" />
+  <!-- oak tree -->
+  <path fill="#0b1c2b" d="M702 420c22-52 20-104 12-152l-54-46 8-10 46 30-8-60h18l12 66 44-44 10 10-44 58c-2 52 2 100 24 148z" />
+  <path fill="#0f2f3a" d="M588 170c-20-34 12-66 46-58 6-34 62-44 86-18 28-24 78-10 82 22 36-2 56 38 34 64 12 30-24 54-54 40-22 24-64 20-80-4-24 20-64 14-74-10-28 6-50-12-40-36z" />
+  <path fill="#1b5054" d="M632 142c14-16 38-16 50-2M706 124c14-14 38-12 48 4M770 160c12-10 30-8 38 4M676 190c12-10 30-8 38 4" />
+  <!-- the stranger -->
+  <g fill="#0b1c2b">
+    <path d="M812 268h58c4 0 4 7 0 7h-58c-4 0-4-7 0-7zM824 269l4-22c6-6 12 0 14 0s8-6 14 0l4 22z" />
+    <path d="M828 274h28v12c0 10-6 16-14 16s-14-6-14-16zM812 314c6-12 18-14 30-14s24 2 30 14l12 92h-84zM820 400h16v16h-16zM848 400h16v16h-16z" />
+  </g>
+  <path fill="#3f8a9c" d="M826 262h32l1 5h-34z" />
+  <!-- lawn -->
+  <path fill="#17505a" d="M-1800 408c700-26 1200 8 1800-10 220-22 460-8 700-12s480-18 700 0v34h-3200z" />
+  <path fill="#0f3540" d="M-1800 418c700-12 1200 4 1800-4 300-14 620-2 900-8s360-6 500 2v12h-3200z" />
+  <!-- rosemary bushes -->
+  <g fill="#22705f"><path d="M1262 408c-14-40 2-84 30-96 10-28 50-34 66-10 26-6 52 14 62 38v76h-158z" /></g>
+  <path fill="none" stroke="#5fb394" stroke-width="5" stroke-linecap="round" d="M1286 392c0-24 4-42 14-58M1318 396c-2-34 2-56 14-76M1352 396c-2-28 0-44 8-60M1384 398c-2-20 0-34 6-46M1290 362l-12-8M1296 346l12-4M1320 352l-12-8M1326 334l12-4M1352 362l-10-8M1356 346l12-4" />
+  <path d="M972 410c-8-26 4-48 22-52 8-18 34-18 42-2 18 0 28 26 22 54z" fill="#1c6154" />
+  <path fill="none" stroke="#5fb394" stroke-width="4" stroke-linecap="round" d="M996 402c0-14 2-24 8-32M1022 402c-2-16 0-28 8-38" />
+  <path d={rain} stroke="#bfe6f2" stroke-width="2.500" stroke-linecap="round" opacity=".45" />
+  <!-- Emu and Megan -->
+  <ellipse cx="1156" cy="246" rx="176" ry="190" fill="url(#flash)" opacity=".9" />
+  <g transform="translate(1024 92) scale(1.060)">
+    <!-- ponytail -->
+    <path d="M150 38c34-14 74 4 82 42 4 20-4 34-2 50-14-6-20-18-32-24-20-8-38-12-50-32z" fill="#101c2a" />
+    <path d="M172 52c20 0 38 12 44 32" fill="none" stroke="#2c4a66" stroke-width="4" stroke-linecap="round" />
+    <!-- legs and sneakers -->
+    <path d="M92 196h30l-2 84H96zM128 196h32l-4 84h-24z" fill="#2f6f9f" />
+    <path d="M122 200h6l2 40h-8z" fill="#24577e" />
+    <path d="M94 276h28v16H72c0-10 10-14 22-16zM132 276h26v16h-48c0-10 10-14 22-16z" fill="#f28a3a" />
+    <path d="M71 290h52v6H71zM109 290h50v6h-50z" fill="#fff" />
+    <!-- hoodie -->
+    <path d="M84 122c10-12 24-16 40-16s34 6 44 18c10 24 8 56 2 84H84c-6-28-8-60 0-86z" fill="#f0776c" />
+    <path d="M94 114c16 14 46 14 64 0l8 10c-18 20-62 20-80 0z" fill="#d95f55" />
+    <path d="M84 200h86v10H84z" fill="#d95f55" />
+    <!-- head -->
+    <path d="M116 96h22v16c-6 6-16 6-22 0z" fill="#dfae97" />
+    <path d="M88 62c0-28 16-44 40-44s38 18 38 44-16 44-40 44-38-18-38-44z" fill="#f3cdb9" />
+    <path d="M84 68c-6-36 14-60 46-60 30 0 50 24 42 62-4 8-8 12-12 14 0-18-4-30-14-38-14 8-36 12-50 8-6 4-10 8-12 14z" fill="#101c2a" />
+    <circle cx="160" cy="70" r="7" fill="#f3cdb9" />
+    <ellipse cx="106" cy="70" rx="7" ry="8.500" fill="#fff" /><ellipse cx="134" cy="70" rx="7" ry="8.500" fill="#fff" />
+    <circle cx="105" cy="71" r="5" fill="#2f9fe0" /><circle cx="133" cy="71" r="5" fill="#2f9fe0" />
+    <circle cx="104.500" cy="71" r="2.300" fill="#101c2a" /><circle cx="132.500" cy="71" r="2.300" fill="#101c2a" />
+    <path d="M98 57c4-3 9-3 13-1M128 56c4-2 9-2 13 1" fill="none" stroke="#101c2a" stroke-width="3" stroke-linecap="round" />
+    <path d="M117 78c-3 3-3 5 1 6M112 92c5 4 12 4 17-1" fill="none" stroke="#b5745f" stroke-width="2.500" stroke-linecap="round" />
+    <!-- cat -->
+    <path d="M150 178c18 6 22 26 10 38-6 6-14 4-14-2 8-8 6-18-6-22z" fill="#0c1420" />
+    <path d="M84 158c10-18 40-22 60-8 14 12 14 34 0 42-20 10-50 8-62-4-6-10-4-20 2-30z" fill="#0c1420" />
+    <path d="M62 122l-2-24 17 10c6-2 14-2 20 0l17-10-2 24c6 24-6 40-25 40s-31-16-25-40z" fill="#0c1420" />
+    <path d="m64 104 9 6-7 7zM110 104l-9 6 7 7z" fill="#3a5068" />
+    <ellipse cx="77" cy="131" rx="6.500" ry="7.500" fill="#5cc8f5" /><ellipse cx="98" cy="131" rx="6.500" ry="7.500" fill="#5cc8f5" />
+    <path d="M77 126v10M98 126v10" stroke="#0c1420" stroke-width="3" stroke-linecap="round" />
+    <path d="m84 142 3.500 4 3.500-4z" fill="#f0a9a2" />
+    <path d="M66 142l-14-3M66 147l-13 3M109 142l14-3M109 147l13 3" stroke="#9fb6c6" stroke-width="1.500" stroke-linecap="round" />
+    <!-- arms -->
+    <path d="M160 130c14 24 10 48-12 54-16 4-34 4-50 2" fill="none" stroke="#f0776c" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M160 134c8 20 4 32-10 38" fill="none" stroke="#d95f55" stroke-width="3" stroke-linecap="round" />
+    <circle cx="90" cy="185" r="11" fill="#f3cdb9" />
+  </g>
+</svg>

@@ -139,10 +139,20 @@ a:hover { color: var(--teal); }
   .entry { min-height: 25rem; }
   .entry-text { align-self: center; }
 }
-.book-feature { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 14rem; margin-top: 2.75rem; padding-inline: clamp(1.5rem, 4vw, 3rem); overflow: hidden; border-radius: 12px; color: #fff; background: var(--teal); font-size: 1.15rem; text-decoration: none; }
+.book-feature { position: relative; display: flex; align-items: center; overflow: hidden; min-height: clamp(15rem, 27vw, 20rem); margin-top: 2.75rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 12px; color: #fff; background: #0d2233; font-size: 1.15rem; text-decoration: none; }
+.book-feature > span { position: relative; max-width: 22rem; text-shadow: 0 1px 10px rgb(8 24 36 / 0.7); }
+.emu-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .book-feature strong { display: block; margin-bottom: 0.4rem; font: 700 clamp(2.25rem, 5vw, 3.5rem)/1.1 'Literata Variable', Georgia, serif; }
-.emu { flex: none; align-self: flex-end; width: clamp(9rem, 26vw, 15rem); }
-.book-feature:hover { color: #fff; background: var(--ink); }
+.book-feature:hover { color: #fff; }
+.book-feature:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.banner-emu { --band: #0d2233; }
+.banner-emu h1 { font-family: 'Literata Variable', Georgia, serif; font-stretch: normal; }
+@media (max-width: 699px) {
+  .book-feature, .banner-emu .wrap { align-items: flex-start; min-height: 27rem; }
+  .book-feature { background: #0b1c2b; }
+  .book-feature .emu-scene { top: auto; height: 78%; }
+  .banner-emu h1 { align-self: flex-start; padding-top: 1.5rem; }
+}
 
 /* Project pages */
 .project { padding-top: 1.5rem; }
@@ -173,9 +183,6 @@ a:hover { color: var(--teal); }
 .portrait { width: min(100%, 25rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 @media (min-width: 800px) { .about { grid-template-columns: 22rem 1fr; } }
 .book { font-family: 'Literata Variable', Georgia, serif; font-size: 1.1875rem; line-height: 1.7; }
-.emu-page { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
-.emu-page .prose { flex: 1 1 24rem; }
-.emu-page .emu { align-self: flex-start; }
 .book .button { font: 600 1.0625rem/1.6 'Archivo Variable', Arial, sans-serif; }
 
 .site-footer { margin-top: clamp(4.5rem, 10vw, 7.5rem); padding-block: 2rem; background: var(--mist); }
