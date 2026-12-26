@@ -6,6 +6,7 @@ date: "2017"
 category: "Branded games"
 type: "HTML5 game"
 link: "https://play.tresensa.com/launch?placement=b970&line=217"
+linkText: "Play the game"
 photos:
   - ../photos/moet-poem-generator-1.jpg
   - ../photos/moet-poem-generator-2.jpg

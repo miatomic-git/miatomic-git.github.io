@@ -8,15 +8,17 @@ Everything here is public, so leave out anything private.
 
 | To change | Open |
 | --- | --- |
-| The home page sentence and featured projects | `content/pages/home.md` |
+| The home page sentence | `content/pages/home.md` |
+| A section’s story and its two home page projects | its file in `content/sections` |
 | Your bio | `content/pages/about.md` |
 | The Emu Misery blurb and excerpt | `content/pages/emu-misery.md` |
 | A project | its file in `content/projects` |
 | Photos | `content/photos` |
+| Museum and company logos | `content/logos` |
 
 ## Choose the featured projects
 
-In `content/pages/home.md`, edit the list under `featured`. Use project file names without `.md`. The first one is shown largest.
+Open the section’s file in `content/sections` and edit the list under `featured`. Use two project file names, without `.md`.
 
 ## Add a project
 
@@ -33,6 +35,7 @@ date: "2026"
 category: "Console games"
 type: "Video game"
 link: "https://example.com"
+linkText: "Play the game"
 photos:
   - ../photos/my-new-game-1.jpg
   - ../photos/my-new-game-2.jpg
@@ -41,10 +44,15 @@ photos:
 A few sentences about the project.
 ```
 
-- `category` must be exactly one of: Console games, Mobile and web, Branded games, Museums and tours, Magazines.
+- `category` must be exactly one of these, and it decides which section the project appears in:
+  - Video Games: `Console games`, `Mobile and web`, `Branded games`
+  - Audio Tours: `Audio tours`
+  - Editorial and Writing: `Editorials and articles`, `Game books`
 - The first photo is the main one. Photo names must match the uploaded files exactly, including capital letters.
 - Only `title` and `category` are required. Delete any other line you don’t need.
-- `link` adds a “Play the game” button.
+- `link` adds a link, and `linkText` is what it says.
+- To show a logo, upload it to `content/logos` and add `logo: ../logos/file-name.png`.
+- If a photo needs a credit, add `photoCredit: "Photo: Name, license"`.
 
 If a change doesn’t show up, open the **Actions** tab. A red cross means there’s a typo in the file, and the old version of the site stays up until it’s fixed.
 

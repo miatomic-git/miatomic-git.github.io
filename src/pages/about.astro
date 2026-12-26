@@ -8,14 +8,12 @@ const { Content } = await render(page);
 const { title, photo, photoDescription } = page.data;
 ---
 <Base title="About">
-  <div class="wrap about credit">
-    <div class="credit-role">
-      {photo && <Image class="portrait" src={photo} alt={photoDescription} width={320} height={320} densities={[1, 2]} loading="eager" />}
-    </div>
-    <div class="credit-main prose">
+  <div class="wrap about">
+    {photo && <Image class="portrait" src={photo} alt={photoDescription} width={400} height={400} densities={[1, 2]} loading="eager" />}
+    <div class="prose">
       <h1>{title}</h1>
       <Content />
-      <p><a class="button" href={linkedIn}>Message Michelle on LinkedIn</a></p>
+      <p><a class="button solid" href={linkedIn}>Message Michelle on LinkedIn</a></p>
     </div>
   </div>
 </Base>

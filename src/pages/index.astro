@@ -1,39 +1,54 @@
 ---
 import { getEntries, getEntry, render } from 'astro:content';
-import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
-import Credits from '../components/Credits.astro';
-import { allProjects } from '../projects';
+import HeroScene from '../components/HeroScene.astro';
+import RavenArt from '../components/Raven.astro';
+import Tile from '../components/Tile.astro';
+import { allSections } from '../projects';
+import { sections as config } from '../site';
 
 const home = (await getEntry('pages', 'home'))!;
 const { Content } = await render(home);
-const featured = await getEntries(home.data.featured);
-const featuredIds = new Set(featured.map((p) => p.id));
-const more = (await allProjects()).filter((p) => !featuredIds.has(p.id)).slice(0, 8);
-const shareSource = featured.find((p) => p.data.photos.length)?.data.photos[0];
-const share = shareSource && (await getImage({ src: shareSource, width: 1200, format: 'jpg' }));
+const sections = await Promise.all(
+  (await allSections()).map(async ({ id, entry }) => ({
+    id,
+    ...entry.data,
+    raven: config[id].raven,
+    projects: await getEntries(entry.data.featured),
+    Narrative: (await render(entry)).Content,
+  })),
+);
+const [first, ...rest] = home.data.title.split(' ');
 ---
-<Base image={share?.src}>
-  <h1 class="visually-hidden">{home.data.title}</h1>
+<Base>
   <section class="hero">
-    <div class="wrap"><Content /></div>
+    <div class="hero-art"><HeroScene /></div>
+    <div class="hero-text">
+      <div class="wordmark">
+        <h1><span>{first}</span> <span>{rest.join(' ')}</span></h1>
+        <p>Producer<br />Editor<br />Writer</p>
+      </div>
+      <div class="hero-intro"><Content /></div>
+      <ul class="hero-links">
+        {sections.map((s) => <li><a class="button" href={`#${s.id}`}>{s.navTitle}</a></li>)}
+      </ul>
+    </div>
   </section>
 
-  <section class="wrap featured" aria-labelledby="featured">
-    <h2 id="featured" class="visually-hidden">Featured projects</h2>
-    {featured.map((project, i) => (
-      <a class="feature" href={`/projects/${project.id}/`}>
-        <Cover project={project} eager={i === 0} sizes={i === 0 ? '(min-width: 1180px) 1120px, 95vw' : '(min-width: 700px) 550px, 95vw'} />
-        <h3>{project.data.title}</h3>
-        <p>{[project.data.role, project.data.client, project.data.date].filter(Boolean).join(', ')}</p>
-      </a>
-    ))}
-  </section>
-
-  <section class="wrap section" aria-labelledby="more">
-    <div class="credit section-head"><h2 id="more" class="credit-main">More projects</h2></div>
-    <Credits projects={more} />
-    <div class="credit"><p class="credit-main"><a class="button" href="/projects/">See all projects</a></p></div>
-  </section>
+  {sections.map(({ id, title, navTitle, raven, projects, Narrative }) => (
+    <section class={`wrap feature feature-${raven}`} id={id} aria-labelledby={`${id}-title`}>
+      <div class="feature-intro">
+        <svg class={`medallion medallion-${raven}`} viewBox="0 0 440 440" aria-hidden="true">
+          <circle cx="220" cy="236" r="204" />
+          <g transform="translate(22 0)"><RavenArt kind={raven} /></g>
+        </svg>
+        <h2 id={`${id}-title`}>{title}</h2>
+        <Narrative />
+        <p><a class="button" href={`/${id}/`}>See all {navTitle === 'Editorial and Writing' ? 'editorial and writing' : navTitle.toLowerCase()}</a></p>
+      </div>
+      <div class="feature-tiles">
+        {projects.map((project) => <Tile project={project} />)}
+      </div>
+    </section>
+  ))}
 </Base>

@@ -1,0 +1,47 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Entry from '../components/Entry.astro';
+import Emu from '../components/Emu.astro';
+import Tile from '../components/Tile.astro';
+import { allProjects, allSections } from '../projects';
+import { sections as config } from '../site';
+
+export async function getStaticPaths() {
+  return (await allSections()).map((section) => ({ params: { section: section.id }, props: section }));
+}
+const { id, entry } = Astro.props;
+const { Content } = await render(entry);
+const { raven, categories } = config[id];
+const projects = await allProjects();
+const groups = categories.map((name) => ({ name, projects: projects.filter((p) => p.data.category === name) }));
+const book = id === 'editorial-and-writing' ? (await getEntry('pages', 'emu-misery'))! : undefined;
+---
+<Base title={entry.data.navTitle}>
+  <Banner title={entry.data.navTitle} raven={raven} />
+  <div class="wrap lead"><Content /></div>
+  {book && (
+    <section class="wrap">
+      <a class="book-feature" href="/emu-misery/">
+        <span><strong>{book.data.title}</strong> A book by Michelle Vuckovich</span>
+        <Emu />
+      </a>
+    </section>
+  )}
+  {groups.map((group) => (
+    <section class="wrap group">
+      {groups.length > 1 && <h2>{group.name}</h2>}
+      {id === 'video-games' ? (
+        <div class="tiles">{group.projects.map((project) => <Tile project={project} />)}</div>
+      ) : (
+        <div class="entries">{group.projects.map((project) => <Entry project={project} />)}</div>
+      )}
+    </section>
+  ))}
+  {book && (
+    <p class="wrap group">
+      <a href="https://www.scribd.com/search?query=michelle%20vuckovich">See more of Michelle’s editorial work on Scribd</a>
+    </p>
+  )}
+</Base>

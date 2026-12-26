@@ -1,14 +1,17 @@
 ---
 import { getEntry, render } from 'astro:content';
+import Emu from '../components/Emu.astro';
 import Base from '../layouts/Base.astro';
 const page = (await getEntry('pages', 'emu-misery'))!;
 const { Content } = await render(page);
 ---
-<Base title={page.data.title} description="Emu Misery, a book by Michelle Vuckovich.">
-  <div class="wrap credit page-head">
-    <div class="credit-main prose book">
+<Base title={page.data.title} description="Emu Misery, a book by Michelle Vuckovich." section="editorial-and-writing">
+  <div class="wrap page emu-page">
+    <div class="prose book">
       <h1>{page.data.title}</h1>
       <Content />
+      <p><a class="button" href="/editorial-and-writing/">See all Editorial and Writing</a></p>
     </div>
+    <Emu />
   </div>
 </Base>

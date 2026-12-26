@@ -2,7 +2,7 @@
 title: "Chicago Loop Alliance"
 role: "Producer"
 client: "Antenna Audio, Chicago Loop Alliance"
-category: "Museums and tours"
+category: "Audio tours"
 type: "Online multimedia tour"
 photos:
   - ../photos/chicago-loop-alliance-1.jpg

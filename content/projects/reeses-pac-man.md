@@ -6,6 +6,7 @@ date: "2017"
 category: "Branded games"
 type: "HTML5 game"
 link: "https://play.tresensa.com/launch?placement=f2e1&line=67"
+linkText: "Play the game"
 photos:
   - ../photos/reeses-pac-man-1.jpg
   - ../photos/reeses-pac-man-2.jpg

@@ -1,0 +1,57 @@
+---
+// One of the site's three ravens, drawn in a 400 x 440 box and standing at y = 440.
+import type { Raven } from '../site';
+interface Props { kind: Raven }
+const { kind } = Astro.props;
+---
+<g class="raven">
+  {kind === 'game' && (
+    <g>
+      <path d="M112 350h176c36 0 52 28 58 62 5 30-26 38-42 18l-18-22H114l-18 22c-16 20-47 12-42-18 6-34 22-62 58-62z" fill="#2f7fb8" />
+      <path d="M112 350h176c20 0 34 9 43 23H69c9-14 23-23 43-23z" fill="#5ba3d0" />
+      <path d="M118 366h14v12h12v14h-12v12h-14v-12h-12v-14h12z" fill="#fff" />
+      <circle cx="274" cy="376" r="8" fill="#f0776c" /><circle cx="292" cy="392" r="8" fill="#cfe9dc" /><circle cx="256" cy="392" r="8" fill="#fff" />
+    </g>
+  )}
+  {kind === 'audio' && (
+    <g>
+      <path d="M96 350h208v22H96z" fill="#fff" /><path d="M112 372h176v14H112z" fill="#b9d9d2" />
+      <path d="M126 386h148v54H126z" fill="#fff" />
+      <path d="M144 386h12v54h-12zM176 386h12v54h-12zM208 386h12v54h-12zM240 386h12v54h-12z" fill="#b9d9d2" />
+    </g>
+  )}
+  {kind === 'writing' && (
+    <g>
+      <path d="M104 350h186a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H104z" fill="#3a9a78" /><path d="M116 358h180v28H116z" fill="#fff" />
+      <path d="M104 350h14v44h-14z" fill="#2a7c60" />
+      <path d="M82 394h222v46H82a8 8 0 0 1-8-8v-30a8 8 0 0 1 8-8z" fill="#f0776c" /><path d="M82 403h222v28H82z" fill="#fff" />
+      <path d="M290 394h14v46h-14z" fill="#d95f55" />
+    </g>
+  )}
+  <!-- legs -->
+  <path d="M196 306v40M232 304v42M182 349h32M218 349h32" fill="none" stroke="#0c1f2e" stroke-width="7" stroke-linecap="round" />
+  <!-- tail and body -->
+  <path d="M116 246 28 338l26 4-8 18 30-4-2 18 78-60z" fill="#0c1f2e" />
+  <path d="M232 46c42-6 74 22 74 62 0 14-3 22-3 34 0 20 17 48 13 90-5 52-46 84-100 84-46 0-78-6-112 10 14-60 24-116 56-158 26-34 30-50 36-74 6-26 14-45 36-48z" fill="#16304a" />
+  <!-- shaggy throat -->
+  <path d="M303 138c4 16-2 28-6 34l-6-9-5 14-9-11-6 13-9-14c14-6 30-14 41-27z" fill="#24486a" />
+  <!-- wing -->
+  <path d="M176 172c44-8 88 22 84 70-3 34-40 52-78 58-40 6-72 18-116 46 12-28 20-42 26-60 18-50 38-106 84-114z" fill="#2c5a80" />
+  <path d="M236 232c-14 24-52 36-92 42M222 208c-14 20-44 32-78 42M202 190c-10 12-28 22-50 32" fill="none" stroke="#5ba3d0" stroke-width="6" stroke-linecap="round" />
+  {kind === 'writing' && (
+    <g transform="rotate(-24 348 112)">
+      <path d="M340 36h18v124h-18z" fill="#f0776c" /><path d="M340 24h18v14h-18z" fill="#2f7fb8" /><path d="M340 160h18l-9 24z" fill="#f6dcd0" /><path d="m345.500 174 3.500 10 3.500-10z" fill="#0c1f2e" />
+    </g>
+  )}
+  <!-- beak -->
+  <path d="M296 78c36-6 72 8 84 40-4 4-8 4-12 1-24-7-44-5-66 1z" fill="#0c1f2e" />
+  <path d="M302 118c18-5 36-6 54-2-16 12-34 18-54 16z" fill="#24384a" />
+  <!-- eye -->
+  <circle cx="276" cy="92" r="12" fill="#fff" /><circle cx="279" cy="92" r="6.500" fill="#0c1f2e" /><circle cx="281" cy="89.500" r="2" fill="#fff" />
+  {kind === 'audio' && (
+    <g>
+      <path d="M227 100c-6-26-2-46 14-59" fill="none" stroke="#f0776c" stroke-width="17" stroke-linecap="round" />
+      <ellipse cx="229" cy="114" rx="22" ry="29" fill="#f0776c" /><ellipse cx="233" cy="114" rx="12" ry="18" fill="#d95f55" />
+    </g>
+  )}
+</g>

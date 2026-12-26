@@ -1,0 +1,9 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { type, client, role, date } = Astro.props.project.data;
+const facts = [['Type', type], ['For', client], ['Role', role], ['Date', date]].filter(([, value]) => value);
+---
+<dl class="facts">
+  {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+</dl>

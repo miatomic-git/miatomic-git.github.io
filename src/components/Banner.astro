@@ -1,0 +1,24 @@
+---
+// The band at the top of each section page: ribbons, the title, and that section's raven.
+import RavenArt from './Raven.astro';
+import type { Raven } from '../site';
+interface Props { title: string; raven: Raven }
+const { title, raven } = Astro.props;
+---
+<div class:list={['banner', `banner-${raven}`]}>
+  <svg class="ribbons" viewBox="0 0 1400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="r1" x1="0" x2="1"><stop stop-color="var(--r1)" /><stop offset="1" stop-color="var(--r2)" /></linearGradient>
+      <linearGradient id="r2" x1="0" x2="1"><stop stop-color="var(--r2)" /><stop offset="1" stop-color="var(--r3)" /></linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round" stroke-width="170">
+      <path d="M1500 40 1080 -30" stroke="var(--r3)" />
+      <path d="M760 130 1330 290" stroke="url(#r2)" />
+      <path d="M260 430 880 520 780 160" stroke="url(#r1)" stroke-linejoin="round" />
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1>{title}</h1>
+    <svg class="banner-raven" viewBox="0 0 400 440" aria-hidden="true"><RavenArt kind={raven} /></svg>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+---
+// A project tile. Upright pictures (covers, phone screens) are shown whole; wide ones fill the frame.
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; heading?: 'h3' | 'h4' }
+const { project, heading: Heading = 'h3' } = Astro.props;
+const { title, role, client, date, logo, photos } = project.data;
+const photo = photos[0];
+const upright = photo && photo.width / photo.height < 0.95;
+---
+<a class="tile" href={`/projects/${project.id}/`}>
+  <span class:list={['tile-picture', { upright }]}>
+    {photo ? (
+      <Image src={photo} alt="" widths={[360, 720, 1100]} sizes="(min-width: 1000px) 380px, (min-width: 640px) 45vw, 92vw" />
+    ) : (
+      <span class="tile-title">{title}</span>
+    )}
+  </span>
+  <Heading>{title}</Heading>
+  {role && <span class="tile-role">{role}</span>}
+  <span class="tile-client">{[client, date].filter(Boolean).join(', ')}</span>
+  {logo && <Logo src={logo} area={4400} />}
+</a>

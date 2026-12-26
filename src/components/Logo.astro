@@ -1,0 +1,9 @@
+---
+// A museum or company logo. Every logo gets the same visual area, so wide and square ones look balanced.
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata; area: number }
+const { src, area } = Astro.props;
+const height = Math.round(Math.sqrt((area * src.height) / src.width));
+const width = Math.round((height * src.width) / src.height);
+---
+<Image class="logo" src={src} alt="" width={width} height={height} densities={src.format === 'svg' ? undefined : [1, 2]} />
