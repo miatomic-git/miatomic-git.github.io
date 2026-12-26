@@ -172,5 +172,5 @@ Horatio pushed away his empty bowl to start working on his essay, but Emu just s
 
 “That’s my girl,” said her mom. A car horn beeped outside, causing the cat to jump out of Emu’s arms and onto Astrid Misery’s suitcase. “I’ll be back before you even have a chance to miss me.” She picked up the cat and playfully scratched her between her ears before depositing her back into Emu’s outstretched arms. “She’s awfully cute. Why don’t you decide on a name for the new member of our household while I’m away?”
 
-The cat looked up at Emu. “I already have one,” the cat thought. “My name is Megan.”
+The cat looked up at Emu. *“I already have one,”* the cat thought. *“My name is Megan.”*
 
