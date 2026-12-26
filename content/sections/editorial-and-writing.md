@@ -7,4 +7,4 @@ featured:
   - star-wars-insider-61
 ---
 
-Michelle’s career began in print. From January 1995 to August 1997 she worked full time on the editorial staff of both Dragon Magazine and Dungeon Adventures Magazine at TSR. Since then she has edited game books, written for Star Wars Insider, and written a book of her own.
+My career began in print. In the mid-nineties, I was on the editorial staff of both *Dragon Magazine* and *Dungeon Adventures* at TSR. After Wizards of the Coast acquired TSR, I worked as a freelance editor before joining Lucas Licensing as editor of *Star Wars Insider*. I’ve even written a book of my own. It’s still unpublished, and I’m not sure what’s next for it, but who knows!
