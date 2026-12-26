@@ -2,7 +2,8 @@
 title: Emu Misery
 ---
 
-*Emu Misery* is a book by Michelle Vuckovich. 
+*Emu Misery* is a middle-grade novel I wrote. It's not published, but you can read the first chapter! 
+
 All thirteen-year-old Emu Misery wanted was to rescue a stray cat from a thunderstorm—she wasn’t expecting it to talk, and she most definitely wasn’t prepared for the lightning strike that’s about to transform her ordinary life into something extraordinary.
 
 ## Excerpt
