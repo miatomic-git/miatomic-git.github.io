@@ -1,0 +1,13 @@
+---
+// A project's main picture, or a title panel when it has no pictures yet.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; sizes: string; eager?: boolean }
+const { project, sizes, eager = false } = Astro.props;
+const photo = project.data.photos[0];
+---
+{photo ? (
+  <Image class="cover" src={photo} alt="" widths={[320, 640, 960, 1600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+) : (
+  <span class="cover cover-title" aria-hidden="true">{project.data.title}</span>
+)}

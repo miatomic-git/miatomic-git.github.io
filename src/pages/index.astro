@@ -1,0 +1,39 @@
+---
+import { getEntries, getEntry, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Credits from '../components/Credits.astro';
+import { allProjects } from '../projects';
+
+const home = (await getEntry('pages', 'home'))!;
+const { Content } = await render(home);
+const featured = await getEntries(home.data.featured);
+const featuredIds = new Set(featured.map((p) => p.id));
+const more = (await allProjects()).filter((p) => !featuredIds.has(p.id)).slice(0, 8);
+const shareSource = featured.find((p) => p.data.photos.length)?.data.photos[0];
+const share = shareSource && (await getImage({ src: shareSource, width: 1200, format: 'jpg' }));
+---
+<Base image={share?.src}>
+  <h1 class="visually-hidden">{home.data.title}</h1>
+  <section class="hero">
+    <div class="wrap"><Content /></div>
+  </section>
+
+  <section class="wrap featured" aria-labelledby="featured">
+    <h2 id="featured" class="visually-hidden">Featured projects</h2>
+    {featured.map((project, i) => (
+      <a class="feature" href={`/projects/${project.id}/`}>
+        <Cover project={project} eager={i === 0} sizes={i === 0 ? '(min-width: 1180px) 1120px, 95vw' : '(min-width: 700px) 550px, 95vw'} />
+        <h3>{project.data.title}</h3>
+        <p>{[project.data.role, project.data.client, project.data.date].filter(Boolean).join(', ')}</p>
+      </a>
+    ))}
+  </section>
+
+  <section class="wrap section" aria-labelledby="more">
+    <div class="credit section-head"><h2 id="more" class="credit-main">More projects</h2></div>
+    <Credits projects={more} />
+    <div class="credit"><p class="credit-main"><a class="button" href="/projects/">See all projects</a></p></div>
+  </section>
+</Base>

@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { allProjects } from '../../projects';
+
+export async function getStaticPaths() {
+  return (await allProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { title, role, client, date, type, link, photos } = project.data;
+const { Content } = await render(project);
+const [cover, ...rest] = photos;
+const share = cover && (await getImage({ src: cover, width: 1200, format: 'jpg' }));
+const facts = [['Role', role], ['Made for', client], ['Type', type], ['Date', date]].filter(([, value]) => value);
+---
+<Base title={title} description={[title, role, client, date].filter(Boolean).join(', ')} image={share?.src}>
+  <article class="wrap project">
+    <div class="credit page-head"><h1 class="credit-main">{title}</h1></div>
+    <dl>
+      {facts.map(([label, value]) => (
+        <div class="credit"><dt class="credit-role">{label}</dt><dd class="credit-main">{value}</dd></div>
+      ))}
+    </dl>
+    <div class="credit">
+      <div class="credit-main prose">
+        <Content />
+        {link && <p><a class="button" href={link}>Play the game</a></p>}
+      </div>
+    </div>
+    {cover && (
+      <Image class="project-cover" src={cover} alt={`${title}, main image`} widths={[640, 960, 1600]} sizes="(min-width: 1180px) 1120px, 95vw" loading="eager" />
+    )}
+    {rest.length > 0 && (
+      <div class="gallery">
+        {rest.map((photo, i) => (
+          <Image src={photo} alt={`${title}, screenshot ${i + 1}`} widths={[480, 960]} sizes="(min-width: 700px) 550px, 95vw" />
+        ))}
+      </div>
+    )}
+    <div class="credit"><p class="credit-main"><a class="button" href="/projects/">See all projects</a></p></div>
+  </article>
+</Base>

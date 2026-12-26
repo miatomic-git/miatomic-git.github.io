@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { linkedIn } from '../site';
+const page = (await getEntry('pages', 'about'))!;
+const { Content } = await render(page);
+const { title, photo, photoDescription } = page.data;
+---
+<Base title="About">
+  <div class="wrap about credit">
+    <div class="credit-role">
+      {photo && <Image class="portrait" src={photo} alt={photoDescription} width={320} height={320} densities={[1, 2]} loading="eager" />}
+    </div>
+    <div class="credit-main prose">
+      <h1>{title}</h1>
+      <Content />
+      <p><a class="button" href={linkedIn}>Message Michelle on LinkedIn</a></p>
+    </div>
+  </div>
+</Base>

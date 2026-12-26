@@ -1,0 +1,12 @@
+---
+title: "Tournament of Legends"
+role: "Lead Producer"
+client: "Sega"
+date: "2009"
+category: "Console games"
+type: "Video game for Wii"
+photos:
+  - ../photos/tournament-of-legends-1.jpg
+---
+
+Tournament of Legends is a weapon- and magic-based 3D fighting game featuring characters based on legends from world mythology.
