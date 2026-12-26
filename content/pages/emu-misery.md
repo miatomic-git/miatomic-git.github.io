@@ -4,11 +4,11 @@ title: Emu Misery
 
 *Emu Misery* is a middle-grade novel I wrote. It's not published, but you can read the first chapter! 
 
-All thirteen-year-old Emu Misery wanted was to rescue a stray cat from a thunderstorm—she wasn’t expecting it to talk, and she most definitely wasn’t prepared for the lightning strike that’s about to transform her ordinary life into something extraordinary.
+**Blurb:** All thirteen-year-old Emu Misery wanted was to rescue a stray cat from a thunderstorm—she wasn’t expecting it to talk, and she most definitely wasn’t prepared for the lightning strike that’s about to transform her ordinary life into something extraordinary.
 
 ## Excerpt
 
-Chapter 1 – A Sound From the Bushes
+**Chapter 1 – A Sound From the Bushes**
 
 Eleanor Emu Misery poked her head out the back door and strained her ears. She was certain she heard it. She was so certain, in fact, that she bolted down the paint-chipped wooden stairs that led into her family’s backyard in her bare feet, not even bothering to slip into any one of the many sneakers lying just to the left of the back door. Emu loved a good sneaker. She had black ones, red ones, green ones, and even orange ones. But there was one thing missing from all of Emu’s shoes: laces. Instead, Emu’s shoes were all slip-ons, as her parents thought there was less chance of her tripping, falling, and breaking something if shoelaces weren’t involved. So Emu ventured outside, barefoot, because she was more interested in what she was certain she heard in the backyard. And of course, as she fumbled her way down the back stairs, she lost her footing and ended up face-first in the damp grass.
 
