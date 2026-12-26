@@ -3,7 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
 import Entry from '../components/Entry.astro';
-import Emu from '../components/Emu.astro';
+import EmuScene from '../components/EmuScene.astro';
 import Tile from '../components/Tile.astro';
 import { allProjects, allSections } from '../projects';
 import { sections as config } from '../site';
@@ -24,8 +24,8 @@ const book = id === 'editorial-and-writing' ? (await getEntry('pages', 'emu-mise
   {book && (
     <section class="wrap">
       <a class="book-feature" href="/emu-misery/">
-        <span><strong>{book.data.title}</strong> A book by Michelle Vuckovich</span>
-        <Emu />
+        <EmuScene />
+        <span><strong>{book.data.title}</strong> A middle-grade novel by Michelle Vuckovich. Read the first chapter.</span>
       </a>
     </section>
   )}
