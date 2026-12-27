@@ -1,6 +1,6 @@
 ---
 title: "The Beautiful Campaign"
-role: "Writer"
+role: "Writer/Editor"
 client: "Star Wars Insider #61"
 date: "2002"
 category: "Editorials and articles"
