@@ -1,7 +1,7 @@
 ---
 title: "Gylt"
 role: "Senior Producer (Publishing)"
-client: "Stadia"
+platform: "Stadia"
 date: "2019"
 category: "Console games"
 type: "Video game"
