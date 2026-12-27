@@ -16,4 +16,4 @@ photos:
   - ../photos/star-wars-science-meets-imagination-6.jpg
 ---
 
-This interactive handheld tour took visitors to the Boston Museum of Science deeper into the exhibits. Built in Flash MX for the Toshiba Pocket PC, it came in multimedia audio and American Sign Language versions. It opened in October 2005, then toured 20 venues through 2014.
+This interactive handheld tour took visitors to the Boston Museum of Science deeper into the exhibits. Built by Antenna Audio in Flash MX for the Toshiba Pocket PC, it came in multimedia audio and American Sign Language versions. It opened in October 2005, then toured 20 venues through 2014.
