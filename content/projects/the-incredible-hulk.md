@@ -9,4 +9,4 @@ photos:
   - ../photos/the-incredible-hulk-1.jpg
 ---
 
-The Incredible Hulk is the official game based on the 2008 movie. The game features key moments from the film as well as additional plotlines and characters from the comics.
+*The Incredible Hulk*, the official game of the 2008 movie, smashes together key moments from the film with extra storylines and characters from the comics.
