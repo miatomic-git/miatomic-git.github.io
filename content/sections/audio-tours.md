@@ -7,4 +7,4 @@ featured:
   - marine-corps-museum
 ---
 
-A good audio tour puts a storyteller at your shoulder. I've produced them for an aircraft carrier, a spy museum, and a *Star Wars* exhibition, including versions made for Deaf and hard-of-hearing visitors.
+A good audio tour puts a storyteller at your shoulder. I've produced tours for an aircraft carrier, a spy museum, and a *Star Wars* exhibition, including multimedia versions for deaf and hard-of-hearing visitors.
