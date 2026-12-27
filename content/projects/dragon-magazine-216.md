@@ -5,7 +5,7 @@ client: "Dragon Magazine #216, TSR"
 date: "April 1995"
 category: "Editorials and articles"
 type: "Editorial"
-link: "https://archive.org/details/DragonMagazine260_201801/DragonMagazine216/
+link: "https://archive.org/details/DragonMagazine260_201801/DragonMagazine216/"
 linkText: "Read it on the Internet Archive"
 photos:
   - ../photos/dragon-magazine-216-1.jpg
