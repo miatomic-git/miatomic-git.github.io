@@ -7,4 +7,4 @@ featured:
   - blocksworld
 ---
 
-Michelle has led games on consoles, phones, and the web: movie tie-ins at Sega, an event that drew five million plays in nine days at Addicting Games, a build-and-play app at Linden Lab, and publishing for Stadia.
+I've led games on consoles, phones, and the web: movie tie-ins at Sega, branded content for Addicting Games, and publishing for Stadia.
