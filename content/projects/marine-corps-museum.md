@@ -12,4 +12,4 @@ photos:
   - ../photos/marine-corps-museum-1.jpg
 ---
 
-An audio tour for the National Museum of the Marine Corps in Triangle, Virginia, which tells the story of the Corps through immersive galleries, artifacts, and personal stories.
+I produced the first on-site audio tour for the National Museum of the Marine Corps, ready for its grand opening in November 2006. It guides visitors through more than two centuries of Marine Corps history, alongside the artifacts, immersive settings, and dramatic soundscapes of its galleries.
