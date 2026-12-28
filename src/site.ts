@@ -1,7 +1,6 @@
 export const name = 'Michelle Vuckovich';
 export const jobTitle = 'Producer and editor';
 export const linkedIn = 'https://www.linkedin.com/pub/michelle-vuckovich/1/34/8a7/';
-export const blog = 'https://miatomic.blogspot.com/';
 
 /** The three sections of the site, and the project categories each one shows, in order. */
 export const sections = {

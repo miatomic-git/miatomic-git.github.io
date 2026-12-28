@@ -3,7 +3,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/literata/wght.css';
 import '../styles/global.css';
 import { allSections } from '../projects';
-import { name, jobTitle, linkedIn, blog, type SectionId } from '../site';
+import { name, jobTitle, linkedIn, type SectionId } from '../site';
 
 interface Props {
   title?: string;
@@ -23,7 +23,6 @@ const path = Astro.url.pathname;
 const nav = [
   ...(await allSections()).map(({ id, entry }) => ({ href: `/${id}/`, label: entry.data.navTitle })),
   { href: '/about/', label: 'About' },
-  { href: blog, label: 'Blog' },
   { href: linkedIn, label: 'LinkedIn' },
 ];
 ---
