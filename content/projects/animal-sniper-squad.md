@@ -1,10 +1,11 @@
 ---
 title: "Animal Sniper Squad"
 role: "Senior Producer"
-client: "Addicting Games, Nickelodeon Digital"
+company: "Addicting Games, Nickelodeon Digital"
 date: "2012"
 category: "Mobile and web"
 type: "Online Flash game"
+"https://www.addictinggames.com/shooting/animal-sniper-squad"
 photos:
   - ../photos/animal-sniper-squad-1.jpg
   - ../photos/animal-sniper-squad-2.jpg
@@ -12,4 +13,5 @@ photos:
   - ../photos/animal-sniper-squad-4.jpg
 ---
 
-In Animal Sniper Squad, an elite group of zoo animals has formed a tactical response team and vowed to defend the dignity of all other animals in the facility.
+Your zoo is under siege from rude visitors who pester the animals and steal their food. In Animal Sniper Squad, you pick an animal sharpshooter and fight back with an unlimited supply of poo. Developed by Workinman, this cartoon browser game debuted on Shockwave and Addicting Games in 2013.
+
