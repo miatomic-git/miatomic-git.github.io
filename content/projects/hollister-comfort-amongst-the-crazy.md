@@ -1,6 +1,7 @@
 ---
 title: "Hollister: Comfort Amongst the Crazy"
 role: "Head of Production, Producer"
+company: "TreSensa"
 client: "Hollister"
 date: "2017"
 category: "Branded games"
@@ -14,4 +15,4 @@ photos:
   - ../photos/hollister-comfort-amongst-the-crazy-4.jpg
 ---
 
-We worked with Hollister to create a running and llama-riding game to promote Black Friday. The game plays best on a phone.
+Hollister: Comfort Amongst the Crazy drops players into the Black Friday rush, running through a busy city and dodging the shopping madness to an upbeat soundtrack. Released in November 2017, this endless-runner mini-game was part of Hollister’s holiday campaign and its #HCoGetComfortable message.
