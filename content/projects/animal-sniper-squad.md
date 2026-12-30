@@ -5,6 +5,8 @@ company: "Addicting Games, Nickelodeon Digital"
 date: "2012"
 category: "Mobile and web"
 type: "Online Flash game"
+link: "https://www.addictinggames.com/shooting/animal-sniper-squad"
+linkText: "Play the game"
 photos:
   - ../photos/animal-sniper-squad-1.jpg
   - ../photos/animal-sniper-squad-2.jpg
