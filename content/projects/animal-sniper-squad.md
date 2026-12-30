@@ -14,5 +14,5 @@ photos:
   - ../photos/animal-sniper-squad-4.jpg
 ---
 
-Your zoo is under siege from rude visitors who pester the animals and steal their food. In Animal Sniper Squad, you pick an animal sharpshooter and fight back with an unlimited supply of poo. Developed by Workinman, this cartoon browser game debuted on Shockwave and Addicting Games in 2013.
+Your zoo is under siege from rude visitors who pester the animals and steal their food. In *Animal Sniper Squad*, you pick an animal sharpshooter and fight back with an unlimited supply of poo. Developed by Workinman, this cartoon browser game debuted on Shockwave and Addicting Games in 2013.
 
