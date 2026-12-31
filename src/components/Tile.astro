@@ -1,30 +1,28 @@
 ---
 // A project tile. Upright pictures (covers, phone screens) are shown whole; wide ones fill the frame.
-// The picture opens the viewer; the words go to the project page.
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
-import Shot from './Shot.astro';
-import { thumbnails } from '../projects';
 import type { CollectionEntry } from 'astro:content';
+import { thumbnails } from '../projects';
 interface Props { project: CollectionEntry<'projects'>; heading?: 'h3' | 'h4' }
 const { project, heading: Heading = 'h3' } = Astro.props;
 const { title, role, client, date, logo } = project.data;
 const photo = thumbnails(project.data)[0];
 const upright = photo && photo.width / photo.height < 0.95;
-const href = `/projects/${project.id}/`;
 ---
-<div class="tile">
-  {photo ? (
-    <Shot project={project} class:list={['tile-picture', { upright }]} badge>
+<a class="tile" href={`/projects/${project.id}/`}>
+  <span class:list={['tile-picture', { upright }]}>
+    {photo ? (
       <Image src={photo} alt="" widths={[360, 720, 1100]} sizes="(min-width: 1000px) 380px, (min-width: 640px) 45vw, 92vw" />
-    </Shot>
-  ) : (
-    <a class="tile-picture" href={href} tabindex="-1" aria-hidden="true"><span class="tile-title">{title}</span></a>
-  )}
-  <a class="tile-text" href={href}>
-    <Heading>{title}</Heading>
-    {role && <span class="tile-role">{role}</span>}
-    <span class="tile-client">{[client, date].filter(Boolean).join(', ')}</span>
-    {logo && <Logo src={logo} area={4400} />}
-  </a>
-</div>
+    ) : (
+      <span class="tile-title">{title}</span>
+    )}
+    {project.data.video && (
+      <span class="badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 1.500v13l11-6.500z" fill="currentColor" /></svg>Video</span>
+    )}
+  </span>
+  <Heading>{title}</Heading>
+  {role && <span class="tile-role">{role}</span>}
+  <span class="tile-client">{[client, date].filter(Boolean).join(', ')}</span>
+  {logo && <Logo src={logo} area={4400} />}
+</a>

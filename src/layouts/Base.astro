@@ -2,7 +2,6 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/literata/wght.css';
 import '../styles/global.css';
-import Lightbox from '../components/Lightbox.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { allSections } from '../projects';
 import { name, jobTitle, linkedIn, type SectionId } from '../site';
@@ -76,7 +75,6 @@ const nav = [
         <p><a href={linkedIn}>Message Michelle on LinkedIn</a></p>
       </div>
     </footer>
-    <Lightbox />
     <script>
       // Open links to other sites in a new tab, including links written in the content files.
       for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]:not(.shot)')) {

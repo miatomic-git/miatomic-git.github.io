@@ -49,7 +49,7 @@ A few sentences about the project.
   - Video Games: `Console games`, `Mobile and web`, `Branded games`
   - Audio Tours: `Audio tours`
   - Editorial and Writing: `Editorials and articles`, `Game books`
-- The first photo is the main one. Visitors can click any photo to enlarge it, then step through the rest in the order you list them. Photo names must match the uploaded files exactly, including capital letters.
+- The first photo is the main one. The project page shows them in the order you list them, and visitors can click one to enlarge it. Photo names must match the uploaded files exactly, including capital letters.
 - Only `title` and `category` are required. Delete any other line you don’t need.
 - `link` adds a link, and `linkText` is what it says.
 - To show a logo, upload it to `content/logos` and add `logo: ../logos/file-name.png`.

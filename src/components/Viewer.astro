@@ -1,0 +1,132 @@
+---
+// The viewer at the top of a project page. Swipe, use the arrows, or pick a thumbnail to move between screens.
+// Videos play in place; clicking a picture enlarges it (Lightbox.astro).
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Lightbox from './Lightbox.astro';
+import { screens, thumbnails } from '../projects';
+interface Props { project: CollectionEntry<'projects'>; upright?: boolean }
+const { project, upright = false } = Astro.props;
+const { title, photoCredit } = project.data;
+const items = await screens(project);
+const pictures = thumbnails(project.data);
+const cover = pictures[0];
+const many = items.length > 1;
+const place = (i: number) => (many ? `, ${i + 1} of ${items.length}` : '');
+const sizes = upright ? '(min-width: 800px) 440px, 92vw' : '(min-width: 1240px) 1180px, 94vw';
+---
+<div class="viewer" data-items={JSON.stringify(items)} data-title={title} data-credit={photoCredit} role="group" aria-label={`${title} pictures`}>
+  <div class="viewer-stage" style={`--shape: ${cover ? cover.width / cover.height : 16 / 9}`}>
+    <ul class="viewer-track">
+      {items.map((item, i) => (
+        <li>
+          <a class:list={['shot', { 'shot-video': item.video }]} href={item.src} aria-label={item.video ? `Play the ${title} video` : `Enlarge ${title}${place(i)}`} aria-haspopup={item.video ? undefined : 'dialog'}>
+            {pictures[i] && <Image src={pictures[i]} alt="" widths={[640, 960, 1600]} sizes={sizes} loading={i === 0 ? 'eager' : 'lazy'} />}
+            {item.video ? (
+              <span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M7 3.500v17L21 12z" fill="currentColor" /></svg></span>
+            ) : (
+              <span class="badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M9.500 2H14v4.500M14 2 9 7M6.500 14H2V9.500M2 14l5-5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+    {many && (
+      <Fragment>
+        <button type="button" data-step="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="m15 4-8 8 8 8" /></svg></button>
+        <button type="button" data-step="1" aria-label="Next"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
+      </Fragment>
+    )}
+  </div>
+  {many && (
+    <div class="viewer-bar">
+      <ul class="viewer-thumbs">
+        {items.map((item, i) => (
+          <li>
+            <button type="button" data-go={i} aria-label={`Show ${item.video ? 'the video' : 'picture'}${place(i)}`} aria-current={i === 0 ? 'true' : undefined}>
+              {pictures[i] && <Image src={pictures[i]} alt="" width={96} height={64} fit="cover" densities={[1, 2]} />}
+              {item.video && <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 3.500v17L21 12z" fill="currentColor" /></svg>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="viewer-count" aria-live="polite">1 of {items.length}</p>
+    </div>
+  )}
+</div>
+<Lightbox />
+<script>
+  import { videoPlayer, type Screen } from '../player';
+  const viewer = document.querySelector<HTMLElement>('.viewer')!;
+  const track = viewer.querySelector<HTMLElement>('.viewer-track')!;
+  const slides = [...track.children] as HTMLElement[];
+  const thumbs = [...viewer.querySelectorAll<HTMLButtonElement>('[data-go]')];
+  const strip = viewer.querySelector<HTMLElement>('.viewer-thumbs');
+  const count = viewer.querySelector('.viewer-count');
+  const items: Screen[] = JSON.parse(viewer.dataset.items!);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0;
+
+  function stopVideo() {
+    const player = track.querySelector('video, iframe');
+    if (player instanceof HTMLVideoElement) player.pause();
+    player?.remove();
+  }
+  function mark(i: number) {
+    if (i === index) return;
+    index = i;
+    stopVideo();
+    thumbs.forEach((thumb, n) => (n === i ? thumb.setAttribute('aria-current', 'true') : thumb.removeAttribute('aria-current')));
+    if (count) count.textContent = `${i + 1} of ${items.length}`;
+    // Keep the current thumbnail in sight without moving the page.
+    const thumb = thumbs[i];
+    if (strip && thumb) strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2 });
+  }
+  function go(to: number, jump = false) {
+    const i = (to + items.length) % items.length;
+    // Slide to a neighbor; jump anywhere further so the ones between don't flash past.
+    const smooth = !jump && !calm.matches && Math.abs(i - index) === 1;
+    mark(i);
+    track.scrollTo({ left: slides[i].offsetLeft, behavior: smooth ? 'smooth' : 'instant' });
+  }
+
+  // Swiping scrolls the track itself, so read the position once it settles.
+  let settle: ReturnType<typeof setTimeout>;
+  track.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => mark(Math.round(track.scrollLeft / track.clientWidth)), 120);
+  }, { passive: true });
+  // Stay on the same screen when the window changes size.
+  new ResizeObserver(() => track.scrollTo({ left: slides[index].offsetLeft, behavior: 'instant' })).observe(track);
+
+  for (const button of viewer.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+    button.addEventListener('click', () => go(index + Number(button.dataset.step)));
+  }
+  thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => go(i)));
+  viewer.addEventListener('keydown', (event) => {
+    // Inside a video, the arrow keys skip back and forward.
+    if (event.target instanceof HTMLVideoElement || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    go(index + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+
+  slides.forEach((slide, i) => {
+    if (!items[i].video) return;
+    slide.querySelector('a')!.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      stopVideo();
+      const player = videoPlayer(items[i], viewer.dataset.title!, true);
+      slide.append(player);
+      player.focus({ preventScroll: true });
+    });
+  });
+
+  // The enlarged view opens on top; when it closes, carry on from the same screen.
+  document.addEventListener('lightbox:open', stopVideo);
+  document.addEventListener('lightbox:close', (event) => {
+    const i = (event as CustomEvent<number>).detail;
+    go(i, true);
+    slides[i].querySelector('a')!.focus({ preventScroll: true });
+  });
+</script>

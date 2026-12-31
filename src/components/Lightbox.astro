@@ -1,5 +1,5 @@
 ---
-// The full-screen picture and video viewer. Any Shot.astro on the page opens it.
+// The full-screen picture and video viewer. Clicking a picture in Viewer.astro opens it.
 ---
 <dialog class="lightbox" aria-label="Project pictures and video">
   <div class="lightbox-top">
@@ -18,57 +18,35 @@
   <div class="lightbox-caption">
     <p class="lightbox-count" aria-live="polite"></p>
     <p class="lightbox-credit"></p>
-    <a class="lightbox-link">See the project</a>
   </div>
 </dialog>
 <script>
-  type Item = { src: string; video: boolean; width?: number; height?: number; poster?: string; youTube?: string };
+  import { videoPlayer, type Screen } from '../player';
   const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
   const find = <T extends HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
   const stage = find('.lightbox-stage');
   const count = find('.lightbox-count');
   const credit = find('.lightbox-credit');
-  const link = find<HTMLAnchorElement>('.lightbox-link');
   const steps = dialog.querySelectorAll<HTMLButtonElement>('[data-step]');
-  let items: Item[] = [];
+  let items: Screen[] = [];
   let index = 0;
   let title = '';
 
   const at = (i: number) => (i + items.length) % items.length;
 
   // Fresh elements each time, so nothing lingers while the next one loads, and a video stops when you leave it.
-  function picture({ src, width, height }: Item) {
+  function picture({ src, width, height }: Screen) {
     const img = new Image(width, height);
     img.alt = items.length > 1 ? `${title}, picture ${index + 1}` : title;
     img.draggable = false;
     img.src = src;
     return img;
   }
-  function player({ src, poster }: Item) {
-    const video = document.createElement('video');
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-    if (poster) video.poster = poster;
-    video.setAttribute('aria-label', `${title} video`);
-    video.src = src;
-    return video;
-  }
-  // YouTube loads only once someone gets to the video, from its address that waits to set cookies.
-  function youTubePlayer(id: string, autoplay: boolean) {
-    const frame = document.createElement('iframe');
-    frame.title = `${title} video`;
-    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without it.
-    frame.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${autoplay ? '&autoplay=1' : ''}`;
-    return frame;
-  }
-  function show(i: number, autoplay = false) {
+  function show(i: number) {
     index = at(i);
     const item = items[index];
     stage.querySelector('video')?.pause();
-    stage.replaceChildren(item.youTube ? youTubePlayer(item.youTube, autoplay) : item.video ? player(item) : picture(item));
+    stage.replaceChildren(item.video ? videoPlayer(item, title) : picture(item));
     count.textContent = items.length > 1 ? `${index + 1} of ${items.length}` : '';
     for (const near of [items[at(index + 1)], items[at(index - 1)]]) {
       const src = near.video ? near.poster : near.src;
@@ -79,30 +57,30 @@
     if (items.length > 1) show(index + by);
   }
 
-  for (const shot of document.querySelectorAll<HTMLAnchorElement>('.shot')) {
+  const viewer = document.querySelector<HTMLElement>('.viewer')!;
+  viewer.querySelectorAll<HTMLAnchorElement>('.shot').forEach((shot, i) => {
+    if (shot.classList.contains('shot-video')) return; // Videos play in the page.
     shot.addEventListener('click', (event) => {
       // Leave "open in a new tab" clicks alone.
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      items = JSON.parse(shot.dataset.items!);
-      title = shot.dataset.title!;
+      items = JSON.parse(viewer.dataset.items!);
+      title = viewer.dataset.title!;
       find('.lightbox-title').textContent = title;
-      credit.textContent = shot.dataset.credit ?? '';
-      link.href = shot.dataset.project!;
-      link.hidden = link.pathname === location.pathname;
+      credit.textContent = viewer.dataset.credit ?? '';
       for (const button of steps) button.hidden = items.length < 2;
-      show(Number(shot.dataset.index), true);
+      document.dispatchEvent(new CustomEvent('lightbox:open'));
+      show(i);
       dialog.showModal();
-      // The visitor pressed a play button, so start right away.
-      stage.querySelector('video')?.play().catch(() => {});
     });
-  }
+  });
 
   for (const button of steps) button.addEventListener('click', () => step(Number(button.dataset.step)));
   find('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     stage.querySelector('video')?.pause();
     stage.replaceChildren();
+    document.dispatchEvent(new CustomEvent('lightbox:close', { detail: index }));
   });
   dialog.addEventListener('keydown', (event) => {
     // Inside the video, the arrow keys skip back and forward.
