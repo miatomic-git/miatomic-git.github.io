@@ -2,6 +2,8 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/literata/wght.css';
 import '../styles/global.css';
+import Lightbox from '../components/Lightbox.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { allSections } from '../projects';
 import { name, jobTitle, linkedIn, type SectionId } from '../site';
 
@@ -41,6 +43,14 @@ const nav = [
     <meta property="og:url" content={new URL(path, Astro.site)} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="theme-color" content="#1f5f5b" />
+    <script is:inline>
+      // Runs before the page is drawn, so a dark page never flashes white.
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +66,7 @@ const nav = [
             ))}
           </ul>
         </nav>
+        <ThemeToggle />
       </div>
     </header>
     <main id="main"><slot /></main>
@@ -65,9 +76,10 @@ const nav = [
         <p><a href={linkedIn}>Message Michelle on LinkedIn</a></p>
       </div>
     </footer>
+    <Lightbox />
     <script>
       // Open links to other sites in a new tab, including links written in the content files.
-      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')) {
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]:not(.shot)')) {
         if (link.origin === location.origin) continue;
         link.target = '_blank';
         link.rel = 'noopener';

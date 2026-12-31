@@ -13,5 +13,8 @@ export type SectionId = keyof typeof sections;
 export type Raven = (typeof sections)[SectionId]['raven'];
 export const sectionIds = Object.keys(sections) as SectionId[];
 export const categories = sectionIds.flatMap((id) => [...sections[id].categories]);
+/** The id in any kind of YouTube link: watch, youtu.be, embed, or shorts. */
+export const youTubeId = (link: string) =>
+  link.match(/^https:\/\/(?:(?:www\.|m\.)?youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})(?![\w-])/)?.[1];
 export const sectionOf = (category: string) =>
   sectionIds.find((id) => (sections[id].categories as readonly string[]).includes(category))!;

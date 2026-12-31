@@ -1,7 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { categories } from './site';
+import { categories, youTubeId } from './site';
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/projects' }),
@@ -18,6 +18,13 @@ const projects = defineCollection({
       linkText: z.string().default('Find out more'),
       logo: image().optional(),
       photos: z.array(image()).default([]),
+      // A file in content/videos, or a YouTube link.
+      video: z
+        .string()
+        .refine((video) => /^\.\.\/videos\/.+\.mp4$/.test(video) || youTubeId(video), 'must be a YouTube link or look like ../videos/file-name.mp4')
+        .optional(),
+      // The still shown before the video plays. Without one, the first photo is used.
+      videoPicture: image().optional(),
       photoCredit: z.string().optional(),
     }),
 });

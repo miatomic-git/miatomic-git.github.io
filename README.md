@@ -14,6 +14,7 @@ Everything here is public, so leave out anything private.
 | The Emu Misery blurb and excerpt | `content/pages/emu-misery.md` |
 | A project | its file in `content/projects` |
 | Photos | `content/photos` |
+| Videos | `content/videos` |
 | Museum and company logos | `content/logos` |
 
 ## Choose the featured projects
@@ -48,10 +49,11 @@ A few sentences about the project.
   - Video Games: `Console games`, `Mobile and web`, `Branded games`
   - Audio Tours: `Audio tours`
   - Editorial and Writing: `Editorials and articles`, `Game books`
-- The first photo is the main one. Photo names must match the uploaded files exactly, including capital letters.
+- The first photo is the main one. Visitors can click any photo to enlarge it, then step through the rest in the order you list them. Photo names must match the uploaded files exactly, including capital letters.
 - Only `title` and `category` are required. Delete any other line you don’t need.
 - `link` adds a link, and `linkText` is what it says.
 - To show a logo, upload it to `content/logos` and add `logo: ../logos/file-name.png`.
+- To add a video, upload an `.mp4` smaller than 25 MB to `content/videos` and add `video: ../videos/file-name.mp4`. For a YouTube video, skip the upload and paste its link instead: `video: https://www.youtube.com/watch?v=...`. It comes first, before the photos. To choose the still shown before it plays, add `videoPicture: ../photos/file-name.jpg`; otherwise the first photo is used.
 - If a photo needs a credit, add `photoCredit: "Photo: Name, license"`.
 
 If a change doesn’t show up, open the **Actions** tab. A red cross means there’s a typo in the file, and the old version of the site stays up until it’s fixed.

@@ -4,18 +4,20 @@ import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Logo from './Logo.astro';
 import Facts from './Facts.astro';
+import Shot from './Shot.astro';
+import { thumbnails } from '../projects';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
-const { title, logo, photos, link, linkText } = project.data;
+const { title, logo, link, linkText } = project.data;
 const { Content } = await render(project);
-const photo = photos[0];
+const photo = thumbnails(project.data)[0];
 const upright = photo && photo.width / photo.height < 0.95;
 ---
 <article class="entry" id={project.id}>
   {photo && (
-    <a class:list={['entry-picture', { upright }]} href={`/projects/${project.id}/`} tabindex="-1" aria-hidden="true">
+    <Shot project={project} class:list={['entry-picture', { upright }]} badge>
       <Image src={photo} alt="" widths={[400, 800, 1200]} sizes="(min-width: 800px) 460px, 92vw" />
-    </a>
+    </Shot>
   )}
   <div class="entry-text">
     {logo && <Logo src={logo} area={7000} />}

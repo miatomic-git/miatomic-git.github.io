@@ -4,26 +4,32 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Logo from '../../components/Logo.astro';
 import Facts from '../../components/Facts.astro';
-import { allProjects } from '../../projects';
+import Shot from '../../components/Shot.astro';
+import { allProjects, thumbnails } from '../../projects';
 import { sectionOf } from '../../site';
 
 export async function getStaticPaths() {
   return (await allProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 const { project } = Astro.props;
-const { title, role, client, date, category, link, linkText, logo, photos, photoCredit } = project.data;
+const { title, role, client, date, category, link, linkText, logo, photos, video, photoCredit } = project.data;
 const { Content } = await render(project);
 const sectionId = sectionOf(category);
 const section = (await getEntry('sections', sectionId))!;
-const [cover, ...rest] = photos;
+const [cover, ...rest] = thumbnails(project.data);
+// When the video borrows the first photo as its still, that photo is already at the top of the page.
+const borrowed = Boolean(video && !project.data.videoPicture && photos[0]);
 const upright = cover && cover.width / cover.height < 0.95;
-const share = cover && (await getImage({ src: cover, width: 1200, format: 'jpg' }));
+const sharePhoto = photos[0] ?? cover;
+const share = sharePhoto && (await getImage({ src: sharePhoto, width: 1200, format: 'jpg' }));
 ---
 <Base title={title} description={[title, role, client, date].filter(Boolean).join(', ')} image={share?.src} section={sectionId}>
   <article class:list={['wrap', 'project', { upright }]}>
-    {cover && (
+    {(cover || video) && (
       <figure>
-        <Image src={cover} alt={`${title}, main image`} widths={[640, 960, 1600]} sizes={upright ? '(min-width: 800px) 440px, 92vw' : '(min-width: 1240px) 1180px, 94vw'} loading="eager" />
+        <Shot project={project}>
+          {cover ? <Image src={cover} alt={`${title}, main image`} widths={[640, 960, 1600]} sizes={upright ? '(min-width: 800px) 440px, 92vw' : '(min-width: 1240px) 1180px, 94vw'} loading="eager" /> : <span class="shot-blank" />}
+        </Shot>
         {photoCredit && <figcaption>{photoCredit}</figcaption>}
       </figure>
     )}
@@ -42,10 +48,12 @@ const share = cover && (await getImage({ src: cover, width: 1200, format: 'jpg' 
       </div>
     </div>
   </article>
-  {rest.length > 0 && (
+  {rest.length > (borrowed ? 1 : 0) && (
     <div class="wrap gallery">
-      {rest.map((photo, i) => (
-        <Image src={photo} alt={`${title}, screenshot ${i + 1}`} widths={[480, 960]} sizes="(min-width: 700px) 550px, 95vw" />
+      {rest.map((photo, i) => borrowed && i === 0 ? null : (
+        <Shot project={project} index={i + 1}>
+          <Image src={photo!} alt={`${title}, screenshot ${i + 1}`} widths={[480, 960]} sizes="(min-width: 700px) 550px, 95vw" />
+        </Shot>
       ))}
     </div>
   )}
