@@ -6,7 +6,7 @@ import type { CollectionEntry } from 'astro:content';
 import { thumbnails } from '../projects';
 interface Props { project: CollectionEntry<'projects'>; heading?: 'h3' | 'h4' }
 const { project, heading: Heading = 'h3' } = Astro.props;
-const { title, role, client, date, logo } = project.data;
+const { title, role, company, client, date, logo } = project.data;
 const photo = thumbnails(project.data)[0];
 const upright = photo && photo.width / photo.height < 0.95;
 ---
@@ -23,6 +23,6 @@ const upright = photo && photo.width / photo.height < 0.95;
   </span>
   <Heading>{title}</Heading>
   {role && <span class="tile-role">{role}</span>}
-  <span class="tile-client">{[client, date].filter(Boolean).join(', ')}</span>
+  <span class="tile-client">{[company, client, date].filter(Boolean).join(', ')}</span>
   {logo && <Logo src={logo} area={4400} />}
 </a>

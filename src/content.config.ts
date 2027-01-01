@@ -9,6 +9,8 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       role: z.string().optional(),
+      // Who Michelle worked for, and who it was made for.
+      company: z.string().optional(),
       client: z.string().optional(),
       // Accepts 2019 or "2015–2017", with or without quotes.
       date: z.coerce.string().optional(),

@@ -31,7 +31,8 @@ Open the section’s file in `content/sections` and edit the list under `feature
 ---
 title: "My New Game"
 role: "Senior Producer"
-client: "Studio name"
+company: "Studio name"
+client: "Client name"
 date: "2026"
 category: "Console games"
 type: "Video game"
@@ -51,6 +52,7 @@ A few sentences about the project.
   - Editorial and Writing: `Editorials and articles`, `Game books`
 - The first photo is the main one. The project page shows them in the order you list them, and visitors can click one to enlarge it. Photo names must match the uploaded files exactly, including capital letters.
 - Only `title` and `category` are required. Delete any other line you don’t need.
+- `company` is who Michelle worked for, and `client` is who it was made for. Use either or both.
 - `link` adds a link, and `linkText` is what it says.
 - To show a logo, upload it to `content/logos` and add `logo: ../logos/file-name.png`.
 - To add a video, upload an `.mp4` smaller than 25 MB to `content/videos` and add `video: ../videos/file-name.mp4`. For a YouTube video, skip the upload and paste its link instead: `video: https://www.youtube.com/watch?v=...`. It comes first, before the photos. To choose the still shown before it plays, add `videoPicture: ../photos/file-name.jpg`; otherwise the first photo is used.

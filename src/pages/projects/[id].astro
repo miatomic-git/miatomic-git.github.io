@@ -12,7 +12,7 @@ export async function getStaticPaths() {
   return (await allProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 const { project } = Astro.props;
-const { title, role, client, date, category, link, linkText, logo, photos, video, photoCredit } = project.data;
+const { title, role, company, client, date, category, link, linkText, logo, photos, video, photoCredit } = project.data;
 const { Content } = await render(project);
 const sectionId = sectionOf(category);
 const section = (await getEntry('sections', sectionId))!;
@@ -21,7 +21,7 @@ const upright = cover ? cover.width / cover.height < 0.95 : false;
 const sharePhoto = photos[0] ?? cover;
 const share = sharePhoto && (await getImage({ src: sharePhoto, width: 1200, format: 'jpg' }));
 ---
-<Base title={title} description={[title, role, client, date].filter(Boolean).join(', ')} image={share?.src} section={sectionId}>
+<Base title={title} description={[title, role, company, client, date].filter(Boolean).join(', ')} image={share?.src} section={sectionId}>
   <article class:list={['wrap', 'project', { upright }]}>
     {(cover || video) && (
       <figure>

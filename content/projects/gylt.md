@@ -1,10 +1,9 @@
 ---
 title: "Gylt"
 role: "Senior Producer (Publishing)"
-platform: "Stadia"
 date: "2019"
 category: "Console games"
-type: "Video game"
+type: "Video game for Stadia"
 photos:
   - ../photos/gylt-1.jpg
   - ../photos/gylt-2.jpg
