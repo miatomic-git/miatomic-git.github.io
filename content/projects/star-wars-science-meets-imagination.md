@@ -1,7 +1,8 @@
 ---
 title: "Star Wars: Where Science Meets Imagination"
 role: "Producer"
-client: "Antenna Audio, Boston Museum of Science, Lucasfilm"
+company: "Antenna Audio"
+client: "Boston Museum of Science, Lucasfilm"
 category: "Audio tours"
 type: "Multimedia audio tour and American Sign Language tour"
 link: "https://en.wikipedia.org/wiki/Star_Wars:_Where_Science_Meets_Imagination"

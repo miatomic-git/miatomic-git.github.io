@@ -1,6 +1,7 @@
 ---
 title: "National Museum of the Marine Corps"
 role: "Producer"
+company: "Antenna Audio"
 client: "National Museum of the Marine Corps"
 category: "Audio tours"
 type: "Audio tour"

@@ -1,6 +1,7 @@
 ---
 title: "The Beautiful Campaign"
 role: "Writer/Editor"
+company: "Lucasfilm"
 client: "Star Wars Insider #61"
 date: "2002"
 category: "Editorials and articles"

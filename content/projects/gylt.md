@@ -1,6 +1,7 @@
 ---
 title: "Gylt"
 role: "Senior Producer (Publishing)"
+company: "Google"
 date: "2019"
 category: "Console games"
 type: "Video game for Stadia"

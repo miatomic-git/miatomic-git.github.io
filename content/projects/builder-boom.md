@@ -1,7 +1,7 @@
 ---
 title: "Builder Boom"
 role: "Senior Producer"
-client: "Addicting Games, Nickelodeon Digital"
+company: "Addicting Games, Nickelodeon Digital"
 date: "2013"
 category: "Mobile and web"
 type: "iOS game"

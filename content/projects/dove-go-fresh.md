@@ -1,7 +1,8 @@
 ---
 title: "Dove: Go Fresh"
 role: "Senior Producer"
-client: "Addicting Games, Nickelodeon Digital, MTV"
+company: "Addicting Games, Nickelodeon Digital"
+client: "Dove"
 date: "2012"
 category: "Branded games"
 type: "Brand-sponsored game"

@@ -1,7 +1,8 @@
 ---
 title: "The Enemy Within: Terror in America—1776 to Today"
 role: "Producer"
-client: "Antenna Audio, The International Spy Museum"
+company: "Antenna Audio"
+client: "The International Spy Museum"
 date: "2004"
 category: "Audio tours"
 type: "Self-guided audio tour and accessible handheld PDA multimedia tour"

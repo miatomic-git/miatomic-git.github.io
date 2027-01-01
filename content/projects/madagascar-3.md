@@ -1,7 +1,8 @@
 ---
 title: "Madagascar 3: Europe’s Most Wanted"
 role: "Senior Producer"
-client: "Addicting Games, Nickelodeon Digital, DreamWorks"
+company: "Addicting Games, Nickelodeon Digital"
+client: "DreamWorks"
 date: "2012"
 category: "Branded games"
 type: "Brand-sponsored game"

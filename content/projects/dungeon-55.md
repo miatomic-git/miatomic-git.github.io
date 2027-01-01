@@ -1,7 +1,8 @@
 ---
 title: "O Canada"
 role: "Writer/Editor"
-client: "Dungeon Adventures #55, TSR"
+company: "TSR"
+client: "Dungeon Adventures #55"
 date: "September/October 1995"
 category: "Editorials and articles"
 type: "Editorial"

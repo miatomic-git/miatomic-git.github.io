@@ -1,7 +1,7 @@
 ---
 title: "Demihumans of the Realms"
 role: "Editor"
-client: "TSR"
+company: "TSR"
 date: "January 1999"
 category: "Game books"
 type: "Sourcebook"

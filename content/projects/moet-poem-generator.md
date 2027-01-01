@@ -1,6 +1,7 @@
 ---
 title: "Moët: Poem Generator"
 role: "Head of Production, Producer"
+company: "TreSensa"
 client: "Moët"
 date: "2017"
 category: "Branded games"

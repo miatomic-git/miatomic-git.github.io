@@ -1,7 +1,7 @@
 ---
 title: "D.E.E.P."
 role: "Senior Producer"
-client: "Addicting Games, Nickelodeon Digital"
+company: "Addicting Games, Nickelodeon Digital"
 date: "2013"
 category: "Mobile and web"
 type: "Online Flash game"

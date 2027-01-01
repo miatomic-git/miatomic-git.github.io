@@ -1,7 +1,8 @@
 ---
 title: "Kmart Protégé"
 role: "Senior Producer"
-client: "Addicting Games, Nickelodeon Digital, Kmart"
+company: "Addicting Games, Nickelodeon Digital"
+client: "Kmart"
 date: "2012"
 category: "Branded games"
 type: "Brand-sponsored game"

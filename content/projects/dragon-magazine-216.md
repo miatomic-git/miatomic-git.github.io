@@ -1,7 +1,8 @@
 ---
 title: "Women on the Verge"
 role: "Writer/Editor"
-client: "Dragon Magazine #216, TSR"
+company: "TSR"
+client: "Dragon Magazine #216"
 date: "April 1995"
 category: "Editorials and articles"
 type: "Editorial"

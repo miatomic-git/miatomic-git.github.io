@@ -1,6 +1,7 @@
 ---
 title: "Reese’s: PAC-MAN"
 role: "Head of Production, Producer"
+company: "TreSensa"
 client: "Reese’s"
 date: "2017"
 category: "Branded games"

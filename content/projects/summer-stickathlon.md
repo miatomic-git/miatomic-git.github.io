@@ -1,7 +1,7 @@
 ---
 title: "Addicting Games Summer Stickathlon"
 role: "Senior Producer and Designer"
-client: "Addicting Games, Nickelodeon Digital"
+company: "Addicting Games, Nickelodeon Digital"
 date: "2012"
 category: "Mobile and web"
 type: "Online Flash game"

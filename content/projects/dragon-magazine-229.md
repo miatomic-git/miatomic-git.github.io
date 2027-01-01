@@ -1,7 +1,8 @@
 ---
 title: "Blessed Are the Geek"
 role: "Writer/Editor"
-client: "Dragon Magazine #229, TSR"
+company: "TSR"
+client: "Dragon Magazine #229"
 date: "May 1996"
 category: "Editorials and articles"
 type: "Editorial"

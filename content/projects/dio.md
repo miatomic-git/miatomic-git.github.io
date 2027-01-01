@@ -1,7 +1,7 @@
 ---
 title: "Dio"
 role: "Senior Producer"
-client: "Linden Lab"
+company: "Linden Lab"
 date: "2016"
 category: "Mobile and web"
 type: "Website"

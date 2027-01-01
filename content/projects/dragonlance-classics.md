@@ -1,7 +1,7 @@
 ---
 title: "Dragonlance Classics: 15th Anniversary Edition"
 role: "Editor"
-client: "TSR"
+company: "TSR"
 date: "1999"
 category: "Game books"
 type: "Adventure book"

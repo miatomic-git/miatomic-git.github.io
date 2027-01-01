@@ -1,7 +1,8 @@
 ---
 title: "USS Midway Museum"
 role: "Producer"
-client: "Antenna Audio, USS Midway Museum"
+company: "Antenna Audio"
+client: "USS Midway Museum"
 date: "2004"
 category: "Audio tours"
 type: "Self-guided audio tour"

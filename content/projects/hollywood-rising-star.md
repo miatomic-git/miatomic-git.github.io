@@ -1,7 +1,7 @@
 ---
 title: "Hollywood Rising Star"
 role: "Senior Producer and Designer"
-client: "Addicting Games, Nickelodeon Digital"
+company: "Addicting Games, Nickelodeon Digital"
 date: "2013"
 category: "Mobile and web"
 type: "Online Flash game"
